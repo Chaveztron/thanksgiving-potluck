@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Día de Acción de Gracias – Registro de comida y voluntarios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-primary: #f97316;
+      --color-primary-soft: #ffedd5;
+      --color-primary-strong: #ea580c;
+      --color-bg: #f3f4f6;
+      --color-card: #ffffff;
+      --color-border: #e5e7eb;
+      --color-muted: #6b7280;
+      --color-heading: #111827;
+      --radius-lg: 1rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #fef3c7 0, #f3f4f6 55%, #e5e7eb 100%);
+      color: #111827;
+      display: flex;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .page { width: 100%; max-width: 1040px; }
+
+    header { text-align: center; margin-bottom: 1.5rem; }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      margin: 0.35rem 0 0;
+      color: var(--color-muted);
+      font-size: 0.95rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* ==== DaisyUI-like components ==== */
+
+    .card {
+      background-color: var(--color-card);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 1.5rem 1.75rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.05rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary-strong);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(148, 163, 184, 0.6),
+        transparent
+      );
+      margin: 0.75rem 0 1rem;
+    }
+
+    .form-section-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.065em;
+      color: var(--color-muted);
+      margin: 1rem 0 0.35rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 0.25rem;
+    }
+
+    label span {
+      font-weight: 400;
+      color: var(--color-muted);
+      font-size: 0.8rem;
+    }
+
+    .input,
+    .textarea {
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid var(--color-border);
+      padding: 0.55rem 0.8rem;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease,
+        background-color 0.2s ease;
+      background-color: #f9fafb;
+    }
+
+    .input:focus,
+    .textarea:focus {
+      border-color: var(--color-primary-strong);
+      box-shadow: 0 0 0 2px rgba(248, 153, 75, 0.3);
+      background-color: #ffffff;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      margin-top: 0.15rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-strong)
+      );
+      color: white;
+      box-shadow: 0 10px 22px rgba(249, 115, 22, 0.45);
+      transition: transform 0.08s ease, box-shadow 0.08s ease,
+        filter 0.08s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(249, 115, 22, 0.55);
+      filter: brightness(1.03);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+      filter: brightness(0.97);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .small-note {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    /* Support pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      background-color: #f3f4f6;
+      font-size: 0.8rem;
+      color: #4b5563;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill input[type="checkbox"] {
+      accent-color: var(--color-primary-strong);
+    }
+
+    /* ===== Multi-select estilo "Invite attendees" ===== */
+
+    .multiselect {
+      position: relative;
+      margin-top: 0.4rem;
+    }
+
+    .multiselect-control {
+      border-radius: 0.75rem;
+      border: 1px solid var(--color-border);
+      padding: 0.25rem 0.75rem;
+      min-height: 2.6rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      background-color: #f9fafb;
+      cursor: text;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease,
+        background-color 0.12s ease;
+      flex-wrap: wrap;
+      row-gap: 0.25rem;
+    }
+
+    .multiselect.open .multiselect-control {
+      border-color: var(--color-primary-strong);
+      box-shadow: 0 0 0 2px rgba(248, 153, 75, 0.3);
+      background-color: #ffffff;
+    }
+
+    .multiselect-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      align-items: center;
+      flex: 0 1 auto;
+      min-width: 40px;
+    }
+
+    .multiselect-input {
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 0.1rem 0;
+      font-size: 0.85rem;
+      color: #111827;
+      min-width: 60px;
+      flex: 1;
+      margin-left: 0.25rem;
+    }
+
+    .multiselect-input::placeholder {
+      color: var(--color-muted);
+    }
+
+    .multiselect-arrow {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      margin-left: auto;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* Pastillas de platillos */
+    .tag-pill {
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary-strong);
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      max-width: 220px; /* un poco más ancho para textos largos */
+    }
+
+    .tag-pill-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 180px; /* deja espacio para la X */
+    }
+
+    .tag-remove {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1;
+      color: var(--color-primary-strong);
+    }
+
+    .multiselect-dropdown {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 0.25rem);
+      border-radius: 0.9rem;
+      background-color: #ffffff;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+      padding: 0.35rem 0;
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .multiselect.open .multiselect-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .multiselect-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      padding: 0.4rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .multiselect-option:hover {
+      background-color: #f9fafb;
+    }
+
+    .multiselect-option input {
+      margin-right: 0.55rem;
+    }
+
+    .multiselect-option.option-active {
+      background-color: #fff7ed;
+    }
+
+    .dish-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .dish-names {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+
+    .dish-main {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #111827;
+    }
+
+    .dish-secondary {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+    }
+
+    .dish-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--color-primary-soft);
+      color: var(--color-primary-strong);
+      white-space: nowrap;
+    }
+
+    /* Instructions card */
+    .instructions h3 {
+      margin: 0.4rem 0 0.35rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-heading);
+    }
+
+    .instructions ol {
+      padding-left: 1.1rem;
+      margin: 0.3rem 0 0.75rem;
+      font-size: 0.83rem;
+      color: #374151;
+    }
+
+    .instructions li + li { margin-top: 0.25rem; }
+
+    .tag {
+      display: inline-flex;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      background-color: #e5e7eb;
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      padding: 0.1rem 0.55rem;
+      font-weight: 500;
+    }
+
+    .chip.green {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .chip.red {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <h1>Día de Acción de Gracias · Thanksgiving Potluck</h1>
+      <p>Elige tu platillo y opcionalmente apúntate al equipo de apoyo · Choose your dish and (optionally) join a support team.</p>
+    </header>
+
+    <div class="layout">
+      <!-- ========= FORMULARIO ========= -->
+      <main>
+        <form class="card" action="#" method="post">
+          <div class="card-title">
+            <span class="badge">Formulario · Sign-up form</span>
+            <span>Registro de comida y voluntarios</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- 1. DATOS / INFO -->
+          <div class="form-section-title">1. DATOS · INFO</div>
+
+          <div>
+            <label for="name">
+              Nombre o nombre de la familia / Your name or family name
+              <span>(requerido / required)</span>
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              class="input"
+              required
+              placeholder="Ej. Ana Pérez · Familia López"
+            />
+          </div>
+
+          <!-- 2. COMIDA / FOOD -->
+          <div class="form-section-title">2. COMIDA / FOOD</div>
+
+          <label>
+            ¿Qué platillo(s) traerás? / Which dish(es) will you bring?
+            <span>(puedes elegir uno o varios / you can choose one or more)</span>
+          </label>
+
+          <!-- Multi-select -->
+          <div class="multiselect" id="dishMultiselect">
+            <div class="multiselect-control" tabindex="0">
+              <div class="multiselect-tags"></div>
+              <input
+                type="text"
+                class="multiselect-input"
+                placeholder=""
+              />
+              <span class="multiselect-arrow">▾</span>
+            </div>
+
+            <div class="multiselect-dropdown">
+              <!-- Actual inputs (se envían en el form) -->
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="turkey" data-label="Turkey / Pavo">
+                  <span class="dish-names">
+                    <span class="dish-main">Turkey</span>
+                    <span class="dish-secondary">Pavo</span>
+                  </span>
+                </span>
+                <span class="dish-badge">3 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="ham" data-label="Ham / Jamón">
+                  <span class="dish-names">
+                    <span class="dish-main">Ham</span>
+                    <span class="dish-secondary">Jamón</span>
+                  </span>
+                </span>
+                <span class="dish-badge">3 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="main-dish" data-label="Main dish / Entrée">
+                  <span class="dish-names">
+                    <span class="dish-main">Main dish / Entrée</span>
+                    <span class="dish-secondary">Plato fuerte</span>
+                  </span>
+                </span>
+                <span class="dish-badge">5 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="tamales" data-label="Tamales">
+                  <span class="dish-names">
+                    <span class="dish-main">Tamales</span>
+                    <span class="dish-secondary">Tamales</span>
+                  </span>
+                </span>
+                <span class="dish-badge">4 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="mashed-potatoes" data-label="Mashed potatoes / Puré de papa">
+                  <span class="dish-names">
+                    <span class="dish-main">Mashed potatoes</span>
+                    <span class="dish-secondary">Puré de papa</span>
+                  </span>
+                </span>
+                <span class="dish-badge">4 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="stuffing" data-label="Stuffing / Relleno">
+                  <span class="dish-names">
+                    <span class="dish-main">Stuffing</span>
+                    <span class="dish-secondary">Relleno</span>
+                  </span>
+                </span>
+                <span class="dish-badge">4 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="pumpkin-pie" data-label="Pumpkin pie / Pay de calabaza">
+                  <span class="dish-names">
+                    <span class="dish-main">Pumpkin pie</span>
+                    <span class="dish-secondary">Pay de calabaza</span>
+                  </span>
+                </span>
+                <span class="dish-badge">4 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="green-beans" data-label="Green beans / Ejotes">
+                  <span class="dish-names">
+                    <span class="dish-main">Green beans</span>
+                    <span class="dish-secondary">Ejotes</span>
+                  </span>
+                </span>
+                <span class="dish-badge">2 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="green-bean-casserole" data-label="Green bean casserole / Cacerola de ejotes">
+                  <span class="dish-names">
+                    <span class="dish-main">Green bean casserole</span>
+                    <span class="dish-secondary">Cacerola de ejotes</span>
+                  </span>
+                </span>
+                <span class="dish-badge">2 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="green-salad" data-label="Green salad / Ensalada verde">
+                  <span class="dish-names">
+                    <span class="dish-main">Green salad</span>
+                    <span class="dish-secondary">Ensalada verde</span>
+                  </span>
+                </span>
+                <span class="dish-badge">4 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="bread" data-label="Bread / Pan">
+                  <span class="dish-names">
+                    <span class="dish-main">Bread</span>
+                    <span class="dish-secondary">Pan</span>
+                  </span>
+                </span>
+                <span class="dish-badge">3 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="cranberry-sauce" data-label="Cranberry sauce / Salsa de arándano rojo">
+                  <span class="dish-names">
+                    <span class="dish-main">Cranberry sauce</span>
+                    <span class="dish-secondary">Salsa de arándano rojo</span>
+                  </span>
+                </span>
+                <span class="dish-badge">2 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="dessert" data-label="Dessert / Postre">
+                  <span class="dish-names">
+                    <span class="dish-main">Dessert</span>
+                    <span class="dish-secondary">Postre</span>
+                  </span>
+                </span>
+                <span class="dish-badge">5 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="hot-beverage" data-label="Hot beverage / Bebida caliente">
+                  <span class="dish-names">
+                    <span class="dish-main">Hot beverage</span>
+                    <span class="dish-secondary">Bebida caliente</span>
+                  </span>
+                </span>
+                <span class="dish-badge">3 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="drink" data-label="Drink / Bebida">
+                  <span class="dish-names">
+                    <span class="dish-main">Drink / Beverage</span>
+                    <span class="dish-secondary">Bebida</span>
+                  </span>
+                </span>
+                <span class="dish-badge">3 disponibles</span>
+              </label>
+
+              <label class="multiselect-option">
+                <span class="dish-left">
+                  <input type="checkbox" name="dishes[]" value="other" data-label="Otro / Other">
+                  <span class="dish-names">
+                    <span class="dish-main">Otro / Other</span>
+                    <span class="dish-secondary">Especifica en “Comentarios”</span>
+                  </span>
+                </span>
+                <span class="dish-badge">N/A</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. EQUIPOS DE APOYO -->
+          <div class="form-section-title">3. EQUIPOS DE APOYO / SUPPORT TEAMS</div>
+
+          <p class="hint">
+            Podemos apuntarte en más de una lista si lo deseas. / You’re welcome to sign up for more than one team.
+          </p>
+
+          <div class="pill-row">
+            <label class="pill">
+              <input type="checkbox" name="support[]" value="prepare-serve" />
+              <span>Preparar y servir la comida</span>
+              <span>/ Preparing and serving the food</span>
+            </label>
+
+            <label class="pill">
+              <input type="checkbox" name="support[]" value="setup-cleanup" />
+              <span>Acomodar y recoger el lugar</span>
+              <span>/ Setup and cleanup</span>
+            </label>
+          </div>
+
+          <!-- 4. COMENTARIOS -->
+          <div class="form-section-title">4. COMENTARIOS / COMMENTS</div>
+          <textarea
+            id="comments"
+            name="comments"
+            class="textarea"
+            placeholder="Cualquier comentario adicional, horarios en los que puedes ayudar, si tu platillo es especial (sin gluten, sin azúcar, etc.). / Any extra notes (availability, special dish, questions, etc.)"
+          ></textarea>
+
+          <!-- Acciones -->
+          <div class="actions">
+            <p class="small-note">
+              Este formulario todavía no guarda la información automáticamente; más adelante lo conectaremos a una hoja o base de datos.
+            </p>
+            <div>
+              <button type="submit" class="btn">
+                Enviar registro · Submit
+              </button>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <!-- ========= INSTRUCCIONES ========= -->
+      <aside class="card instructions">
+        <span class="tag">Instrucciones · Instructions</span>
+
+        <h3>Español</h3>
+        <ol>
+          <li>Escribe tu <strong>nombre o el nombre de tu familia</strong>.</li>
+          <li>
+            En <strong>“Comida / Food”</strong>, abre el recuadro y marca el o los platillos que te gustaría traer.
+          </li>
+          <li>
+            Si tu platillo tiene algo especial (por ejemplo, sin azúcar, sin gluten),
+            escríbelo en <em>“Comentarios / Comments”</em>.
+          </li>
+          <li>
+            En <strong>“Equipos de apoyo / Support teams”</strong>, marca si quieres ayudar a
+            <em>preparar y servir</em> la comida y/o a
+            <em>acomodar y limpiar</em> el lugar.
+          </li>
+        </ol>
+
+        <h3>English</h3>
+        <ol>
+          <li>Write your <strong>name or your family name</strong>.</li>
+          <li>
+            In <strong>“Comida / Food”</strong>, open the box and check the dish or dishes you’d like to bring.
+          </li>
+          <li>
+            If your dish is special (for example: sugar-free, gluten-free), write it in
+            <em>“Comments”</em>.
+          </li>
+          <li>
+            In <strong>“Support teams”</strong>, check if you’d like to help
+            <em>preparing and serving</em> the food and/or
+            <em>with setup and cleanup</em>.
+          </li>
+        </ol>
+
+        <p style="font-size:0.82rem; color:var(--color-muted); margin-top:0.5rem;">
+          <span class="chip green">Green / Verde</span> y
+          <span class="chip red">Red / Rojo</span> de tu hoja de cálculo
+          seguirán mostrando cuántas personas faltan para cada platillo; este
+          formulario es sólo la parte visual para que la iglesia se registre.
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Multi-select con tags, backspace, flechas y enter
+    document.addEventListener("DOMContentLoaded", function () {
+      const multi = document.getElementById("dishMultiselect");
+      const control = multi.querySelector(".multiselect-control");
+      const dropdown = multi.querySelector(".multiselect-dropdown");
+      const tagsContainer = multi.querySelector(".multiselect-tags");
+      const input = multi.querySelector(".multiselect-input");
+      const checkboxes = dropdown.querySelectorAll("input[type='checkbox']");
+
+      let activeIndex = -1;
+
+      function getVisibleOptions() {
+        return Array.from(
+          dropdown.querySelectorAll(".multiselect-option")
+        ).filter(opt => opt.style.display !== "none");
+      }
+
+      function clearActiveOption() {
+        dropdown
+          .querySelectorAll(".multiselect-option.option-active")
+          .forEach(opt => opt.classList.remove("option-active"));
+        activeIndex = -1;
+      }
+
+      function setActiveOption(index) {
+        const visible = getVisibleOptions();
+        if (!visible.length) {
+          clearActiveOption();
+          return;
+        }
+        const clamped = Math.max(0, Math.min(index, visible.length - 1));
+        clearActiveOption();
+        const opt = visible[clamped];
+        opt.classList.add("option-active");
+        opt.scrollIntoView({ block: "nearest" });
+        activeIndex = clamped;
+      }
+
+      function resetActiveToFirst() {
+        const visible = getVisibleOptions();
+        if (visible.length) {
+          setActiveOption(0);
+        } else {
+          clearActiveOption();
+        }
+      }
+
+      function renderTags() {
+        const checked = Array.from(checkboxes).filter(cb => cb.checked);
+        tagsContainer.innerHTML = "";
+
+        if (!checked.length) {
+          // placeholder solo en el input, sin span extra
+          input.placeholder =
+            "Selecciona uno o varios platillos / Select one or more dishes";
+          return;
+        }
+
+        // cuando ya hay seleccionados, quitamos el placeholder
+        input.placeholder = "";
+
+        checked.forEach(cb => {
+          const pill = document.createElement("span");
+          pill.className = "tag-pill";
+          pill.title = cb.dataset.label;
+
+          const text = document.createElement("span");
+          text.className = "tag-pill-text";
+          text.textContent = cb.dataset.label;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tag-remove";
+          btn.textContent = "×";
+          btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            cb.checked = false;
+            renderTags();
+          });
+
+          pill.appendChild(text);
+          pill.appendChild(btn);
+          tagsContainer.appendChild(pill);
+        });
+      }
+
+      function filterOptions(term) {
+        const value = term.trim().toLowerCase();
+        const options = dropdown.querySelectorAll(".multiselect-option");
+
+        options.forEach(opt => {
+          const labelText = opt.textContent.toLowerCase();
+          opt.style.display =
+            value === "" || labelText.includes(value) ? "flex" : "none";
+        });
+
+        if (multi.classList.contains("open")) {
+          resetActiveToFirst();
+        }
+      }
+
+      // Apertura/cierre al clicar en el control (fuera del input)
+      control.addEventListener("click", function (e) {
+        if (e.target === input) return;
+        if (multi.classList.contains("open")) {
+          multi.classList.remove("open");
+          clearActiveOption();
+        } else {
+          multi.classList.add("open");
+          input.focus();
+          resetActiveToFirst();
+        }
+      });
+
+      // Abrir cuando el input toma foco
+      input.addEventListener("focus", function () {
+        if (!multi.classList.contains("open")) {
+          multi.classList.add("open");
+          resetActiveToFirst();
+        }
+      });
+
+      // Cerrar al hacer click fuera
+      document.addEventListener("click", function (e) {
+        if (!multi.contains(e.target)) {
+          multi.classList.remove("open");
+          clearActiveOption();
+          filterOptions("");
+          input.value = "";
+        }
+      });
+
+      // Filtro y navegación con teclado
+      input.addEventListener("input", function (e) {
+        if (!multi.classList.contains("open")) {
+          multi.classList.add("open");
+        }
+        filterOptions(e.target.value);
+      });
+
+      input.addEventListener("keydown", function (e) {
+        const visible = getVisibleOptions();
+
+        if (e.key === "Backspace" && input.value === "") {
+          // Borrar último seleccionado
+          const checked = Array.from(checkboxes).filter(cb => cb.checked);
+          if (checked.length) {
+            e.preventDefault();
+            const last = checked[checked.length - 1];
+            last.checked = false;
+            renderTags();
+          }
+        }
+
+        if (e.key === "ArrowDown") {
+          if (!visible.length) return;
+          e.preventDefault();
+          if (!multi.classList.contains("open")) {
+            multi.classList.add("open");
+            resetActiveToFirst();
+          } else {
+            const next = activeIndex < 0 ? 0 : activeIndex + 1;
+            setActiveOption(next);
+          }
+        }
+
+        if (e.key === "ArrowUp") {
+          if (!visible.length) return;
+          e.preventDefault();
+          const prev = activeIndex <= 0 ? visible.length - 1 : activeIndex - 1;
+          setActiveOption(prev);
+        }
+
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!multi.classList.contains("open")) {
+            multi.classList.add("open");
+            resetActiveToFirst();
+            return;
+          }
+          const vis = getVisibleOptions();
+          if (!vis.length || activeIndex < 0) return;
+          const opt = vis[activeIndex];
+          const cb = opt.querySelector("input[type='checkbox']");
+          if (cb) {
+            cb.checked = !cb.checked;
+            renderTags();
+
+            // limpiar texto al seleccionar
+            input.value = "";
+            filterOptions("");
+            resetActiveToFirst();
+          }
+        }
+      });
+
+      // Cambios con el mouse
+      checkboxes.forEach(cb =>
+        cb.addEventListener("change", function () {
+          renderTags();
+        })
+      );
+
+      // Render inicial
+      renderTags();
+    });
+  </script>
+</body>
+</html>
