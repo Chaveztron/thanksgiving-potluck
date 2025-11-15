@@ -302,14 +302,14 @@
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
-      max-width: 220px; /* un poco más ancho para textos largos */
+      max-width: 220px;
     }
 
     .tag-pill-text {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 180px; /* deja espacio para la X */
+      max-width: 180px;
     }
 
     .tag-remove {
@@ -721,7 +721,7 @@
           <!-- Acciones -->
           <div class="actions">
             <p class="small-note">
-              Este formulario todavía no guarda la información automáticamente; más adelante lo conectaremos a una hoja o base de datos.
+              Este formulario guarda tu registro en una base de datos segura (Firebase Firestore).
             </p>
             <div>
               <button type="submit" class="btn">
@@ -774,12 +774,13 @@
           <span class="chip green">Green / Verde</span> y
           <span class="chip red">Red / Rojo</span> de tu hoja de cálculo
           seguirán mostrando cuántas personas faltan para cada platillo; este
-          formulario es sólo la parte visual para que la iglesia se registre.
+          formulario es la parte visual para que la iglesia se registre.
         </p>
       </aside>
     </div>
   </div>
 
+  <!-- Script original: multiselect -->
   <script>
     // Multi-select con tags, backspace, flechas y enter
     document.addEventListener("DOMContentLoaded", function () {
@@ -833,13 +834,11 @@
         tagsContainer.innerHTML = "";
 
         if (!checked.length) {
-          // placeholder solo en el input, sin span extra
           input.placeholder =
             "Selecciona uno o varios platillos / Select one or more dishes";
           return;
         }
 
-        // cuando ya hay seleccionados, quitamos el placeholder
         input.placeholder = "";
 
         checked.forEach(cb => {
@@ -925,7 +924,6 @@
         const visible = getVisibleOptions();
 
         if (e.key === "Backspace" && input.value === "") {
-          // Borrar último seleccionado
           const checked = Array.from(checkboxes).filter(cb => cb.checked);
           if (checked.length) {
             e.preventDefault();
@@ -968,8 +966,6 @@
           if (cb) {
             cb.checked = !cb.checked;
             renderTags();
-
-            // limpiar texto al seleccionar
             input.value = "";
             filterOptions("");
             resetActiveToFirst();
@@ -986,6 +982,60 @@
 
       // Render inicial
       renderTags();
+    });
+  </script>
+
+  <!-- Script NUEVO: Firebase + Firestore -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDWRgYffgC2PBqr0O-xwe9Og4iY8_Lw3SU",
+      authDomain: "thanksgiving-potluck.firebaseapp.com",
+      projectId: "thanksgiving-potluck",
+      storageBucket: "thanksgiving-potluck.firebasestorage.app",
+      messagingSenderId: "692298164962",
+      appId: "1:692298164962:web:e2cd835285cccd25bccbb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = new FormData(form);
+
+      const name = data.get("name");
+      const dishes = data.getAll("dishes[]");
+      const support = data.getAll("support[]");
+      const comments = data.get("comments");
+
+      if (!name) {
+        alert("Por favor escribe tu nombre / Please enter your name.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "potluck-registrations"), {
+          name,
+          dishes,
+          support,
+          comments,
+          createdAt: new Date().toISOString()
+        });
+
+        alert("¡Gracias! Tu registro se guardó correctamente. / Your response has been saved.");
+        form.reset();
+        // Si el multiselect se queda raro al resetear, puedes recargar:
+        // location.reload();
+      } catch (error) {
+        console.error("Error al guardar en Firestore:", error);
+        alert("Ocurrió un error al guardar. Intenta de nuevo más tarde.");
+      }
     });
   </script>
 </body>
